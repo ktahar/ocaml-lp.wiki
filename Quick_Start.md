@@ -7,11 +7,13 @@ Using ocaml-lp, you can build the model of Linear Programming (LP) and more gene
 The recommended method to install ocaml-lp is using [OPAM](https://opam.ocaml.org/).
 
 ```bash
-# optional but recommended to pin dev-repo as it's on quite early stage of development
+# optional but recommended to pin dev-repo
 opam pin lp --dev-repo
 opam pin lp-glpk --dev-repo
-opam pin lp-gurobi --dev-repo # if you have an access to Gurobi
-opam install lp lp-glpk # lp-gurobi
+opam install lp lp-glpk
+# If you have an access to Gurobi:
+# opam pin lp-gurobi --dev-repo
+# opam install lp-gurobi
 ```
 
 We need a LP solver to solve the problem.
