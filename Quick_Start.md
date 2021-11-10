@@ -19,10 +19,7 @@ The ocaml-lp provides interfaces to [GLPK](https://www.gnu.org/software/glpk/) o
 We can also use other solvers by writing out the model in `*.lp` file
 and then let the solver to load the file.
 
-In this document we will use GLPK, 
-which can be installed via package manager in many of Linux distros.
-For instance, it can be installed by `sudo apt install libglpk-dev` on Ubuntu.
-It is not quite tricky to install it from source.
+In this document we will use GLPK, which will be installed on `opam install lp-glpk`.
 
 ## Modeling
 
@@ -58,12 +55,27 @@ let () =
 
 ## Build / Run 
 
-A `Makefile` like below may suffice to build our program (assuming file name `main.ml`).
+Single command like below may suffice to build our program (assuming file name `main.ml`).
+
+```bash
+ocamlfind ocamlopt -package lp,lp-glpk -linkpkg -o main main.ml
+```
+
+By executing `./main`, model file `my_problem.lp` will be generated
+and the optimal solution will be printed out.
+
+### Gurobi
+
+You can use another interface to Gurobi if you have an access.
+For that, you have to specify linker flag for Gurobi C library,
+by appending `-cclib -lgurobiXY`, where XY is Gurobi version (e.g. 91).
+
+Full Makefile or dune file will be something like below.
 
 ```make
 SOURCE := main.ml
 OUTPUT := main
-FLAGS := -package lp,lp-glpk -linkpkg -cclib -lglpk
+FLAGS := -package lp,lp-gurobi -linkpkg -cclib -lgurobiXY
 
 .PHONY: clean
 
@@ -74,15 +86,10 @@ clean:
     $(RM) *.o *.cmi *.cmo *.cmx $(OUTPUT)
 ```
 
-If you are using `dune`, `dune` file will be something like below.
-
 ```dune
 (executable
  (name main)
- (libraries lp lp-glpk)
- (flags :standard -cclib -lglpk)
+ (libraries lp lp-gurobi)
+ (flags :standard -cclib -lgurobiXY)
 )
 ```
-
-By executing `./main`, model file `my_problem.lp` will be generated
-and the optimal solution will be printed out.
